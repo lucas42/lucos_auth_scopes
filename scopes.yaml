@@ -42,6 +42,10 @@ scopes:
   - creds:secret:read        # read decrypted credential values and the assembled .env (lucos_creds ADR-0004)
   - creds:write              # set/delete credentials and create/delete linked credentials (lucos_creds ADR-0004)
 
+  # images scopes (lucos_images)
+  - images:read   # load any stored image (GET /images/{sha256}); does not allow adding images
+  - images:write  # add images and their provenance (PUT /images/{sha256}); does not allow loading images
+
   # loganne scopes (lucos_loganne) — the machine delivery path holds the bare `webhook` scope below;
   # adding events to loganne would be a separate scope if/when a consumer needs it
   - loganne:use    # full use of the loganne human UI: view the event log + operator retry actions
