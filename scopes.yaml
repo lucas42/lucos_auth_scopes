@@ -58,6 +58,7 @@ scopes:
 
   # photos scopes (lucos_photos)
   - photos:use  # full use of the photos UI: view & manage photos, people & faces
+  - photos:depictions:read  # list which contacts have a profile picture: contact and picture URLs only, no photos, names or faces
 
   # locations scopes (lucos_locations)
   - locations:read  # read the human map/history UI of lucos_locations / owntracks frontend
