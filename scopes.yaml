@@ -46,9 +46,9 @@ scopes:
   - images:read   # load any stored image (GET /images/{sha256}); does not allow adding images
   - images:write  # add images and their provenance (PUT /images/{sha256}); does not allow loading images
 
-  # loganne scopes (lucos_loganne) — the machine delivery path holds the bare `webhook` scope below;
-  # adding events to loganne would be a separate scope if/when a consumer needs it
+  # loganne scopes (lucos_loganne) — the machine delivery path holds the bare `webhook` scope below
   - loganne:use    # full use of the loganne human UI: view the event log + operator retry actions
+  - loganne:write  # add events (POST /events); does not allow reading them or retrying webhooks
 
   # media-manager scopes (lucos_media_manager; lucos_media_seinn is a UI wrapper and shares this scope)
   - media-manager:use   # full use of the media player UI (manager + seinn)
